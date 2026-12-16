@@ -10,7 +10,7 @@ NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 # id|name|lat|lon  (BOM feed IDT60901.<id>.json; coordinates from BOM station lists, a few approximate)
 STATIONS="94970|Hobart (Ellerslie Road)|-42.8897|147.3278
 94619|Hobart Airport|-42.8339|147.5033
-94988|Dennes Point (Bruny Island)|-43.06|147.36
+94988|Dennes Point (Bruny Island)|-43.0655|147.3475
 95977|Grove|-43.0|147.07
 95979|Kunanyi / Mount Wellington (1270 m)|-42.8956|147.2358
 95967|Cape Bruny|-43.4933|147.1472
