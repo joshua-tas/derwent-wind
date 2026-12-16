@@ -1192,8 +1192,14 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T21:50:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,10,12,315
 2026-12-16T21:54:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,15,23,315
 2026-12-16T22:00:00Z,bom,94619,Hobart Airport,-42.8339,147.5033,13,16,270
+2026-12-16T22:00:00Z,bom,94951,Dunalley,-42.89,147.81,2,3,292.5
 2026-12-16T22:00:00Z,bom,94961,Dover,-43.3,147.0,12,,247.5
 2026-12-16T22:00:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,12,18,315
+2026-12-16T22:00:00Z,bom,94988,Dennes Point (Bruny Island),-43.0690,147.3500,2,3,292.5
+2026-12-16T22:00:00Z,bom,95967,Cape Bruny,-43.4933,147.1472,15,26,270
+2026-12-16T22:00:00Z,bom,95972,Campania,-42.7,147.4,10,16,292.5
+2026-12-16T22:00:00Z,bom,95977,Grove,-43.0,147.07,10,18,315
+2026-12-16T22:00:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.8956,147.2358,22,30,247.5
 2026-12-16T22:00:00Z,bom,95988,Maria Island,-42.69,148.03,9,11,315
 2026-12-16T22:00:00Z,openmeteo,om0,Derwent entrance (model),-42.987698,147.23625,7.5,19.0,271
 2026-12-16T22:00:00Z,openmeteo,om1,Storm Bay (model),-43.057995,147.7232,3.6,12.1,256
@@ -1223,6 +1229,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-16T22:00:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,21,22,322
 2026-12-16T22:00:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,5,7,310
 2026-12-16T22:00:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,5,5,288
+2026-12-16T22:01:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.8956,147.2358,21,30,247.5
+2026-12-16T22:07:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.8956,147.2358,21,32,247.5
 2026-12-16T22:10:00Z,tpc,tpc603,Tasman Bridge North,-42.8629,147.3467,0.20,,118
 2026-12-16T22:10:00Z,tpc,tpc604,Tasman Bridge South,-42.8673,147.3469,0.24,,152
 2026-12-16T22:10:00Z,tpc,tpc619,Risdon,-42.8349,147.3267,0.37,,135
