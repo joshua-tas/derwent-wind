@@ -24,11 +24,11 @@ def wind($e;$n;$la;$lo): ser($W.Models; [$e+".WS60s10m",$e+".WS3s10m",$e+".WD60s
 def cur($e;$n;$la;$lo;$M): ser($M.Models; [$e+".Speed0",$e+".Direction0",$e+".Speed1",$e+".Direction1",$e+".Speed2",$e+".Direction2",$e+".Speed3",$e+".Direction3"]) as $h
   | {id:("tpc"+$e),name:$n,lat:$la,lon:$lo,h:$h} | . + (if ($h|length)>0 then {time:$h[-1][0],kn:$h[-1][1],dir:$h[-1][2],bands:$h[-1][3:]} else {} end);
 {updated:$now,
- wind:[wind("612";"Hobart Beacon (Newtown)";-42.8505;147.3085), wind("601";"Tasman Bridge North";-42.8660;147.3360),
-       wind("607";"Tasman Bridge South";-42.8715;147.3375), wind("602";"Hobart Port Tower";-42.8795;147.3375),
-       wind("613";"John Garrow Light";-42.9150;147.3666)] | map(select(.kn != null)),
- cur:[cur("619";"Risdon";-42.8236;147.3239;$C1), cur("603";"Tasman Bridge North";-42.8660;147.3360;$C2), cur("604";"Tasman Bridge South";-42.8715;147.3375;$C3)] | map(select(.kn != null)),
+ wind:[wind("612";"Hobart Beacon (Newtown)";-42.8432;147.3312), wind("601";"Tasman Bridge North";-42.8658;147.3457),
+       wind("607";"Tasman Bridge South";-42.8660;147.3475), wind("602";"Hobart Port Tower";-42.8831;147.3398),
+       wind("613";"John Garrow Light";-42.9162;147.3682)] | map(select(.kn != null)),
+ cur:[cur("619";"Risdon";-42.8349;147.3267;$C1), cur("603";"Tasman Bridge North";-42.8629;147.3467;$C2), cur("604";"Tasman Bridge South";-42.8673;147.3469;$C3)] | map(select(.kn != null)),
  tide:(ser($T.Models; ["617.Tide1","617.PredTide1","617.ResidTideHt"]) as $h
-   | {id:"tpt617",name:"Hobart Mac 6 tide gauge",lat:-42.8805,lon:147.3355,h:$h} | . + (if ($h|length)>0 then {time:$h[-1][0],m:$h[-1][1],p:$h[-1][2],r:$h[-1][3]} else {} end))}' > /tmp/tp_new.json \
+   | {id:"tpt617",name:"Hobart Mac 6 tide gauge",lat:-42.8775,lon:147.3428,h:$h} | . + (if ($h|length)>0 then {time:$h[-1][0],m:$h[-1][1],p:$h[-1][2],r:$h[-1][3]} else {} end))}' > /tmp/tp_new.json \
  && [ "$(jq '.wind|length' /tmp/tp_new.json)" -gt 0 ] && mv /tmp/tp_new.json data/tp.json
 echo "tp.json: $(jq -c "[(.wind|length),(.cur|length),(.tide.h|length)]" data/tp.json 2>/dev/null)"

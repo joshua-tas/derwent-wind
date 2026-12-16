@@ -62,7 +62,8 @@ body.sheet-open .legend{display:none}
 .leg{font-size:11px;color:#555;display:flex;gap:12px;margin-top:2px}
 .leg i{display:inline-block;width:14px;height:0;border-top:3px solid #1e6fe0;vertical-align:middle;margin-right:4px}
 .leg i.g{border-top:2px dashed #e0201b}
-.wm.cur .k{color:#0b3b3c}
+.wm.cur .k{color:#000;font-weight:700}
+.wm.cur svg{filter:none}
 .tide{font:800 13px -apple-system,system-ui,sans-serif;background:#fff;border:2px solid #116466;border-radius:9px;padding:2px 5px;color:#0b3b3c;white-space:nowrap;margin:-14px 0 0 -26px;box-shadow:0 1px 4px #0006;text-align:center;line-height:14px}
 .tide small{display:block;font-weight:600;font-size:10px;color:#116466}
 .legend .ramp.c{width:170px}
@@ -73,9 +74,9 @@ body.sheet-open .legend{display:none}
 <div class="bar"><b>Derwent wind</b><span id="status">Loading…</span>
   <button class="btn" id="refresh">↻</button><button class="btn" id="layersBtn">Layers</button></div>
 <div class="panel" id="panel"></div>
-<div class="legend"><b>Knots</b> · wind arrows point downwind · current arrows point the way the water flows · tap one for graphs
+<div class="legend"><b>Knots</b> · wind arrows point downwind · current arrows (thin black) point the way the water flows · tap one for graphs
   <div class="ramp"></div><div class="tk"><span>0</span><span>14</span><span>28+ wind kn</span></div>
-  <div class="tk" style="margin-top:2px"><span>0</span><span>0.75</span><span>1.5+ current kn</span></div></div>
+  </div>
 <div class="sheet" id="sheet"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -93,10 +94,10 @@ const WEB_SITES=[ // sites with no data feed we can read: arrows are model estim
  ["WillyWeather – Hobart",-42.8826,147.3334,"https://www.willyweather.com.au/tas/hobart.html","Forecast site"]];
 const STALE_MIN=75, STALE_TP=20;
 const REMS="https://metoceanapi.tasports.com.au/Rems"; // TasPorts REMS API: open CORS, ~1 min data
-const TP_WIND=[["612","Hobart Beacon (Newtown)",-42.8505,147.3085],["601","Tasman Bridge North",-42.8660,147.3360],["607","Tasman Bridge South",-42.8715,147.3375],
-               ["602","Hobart Port Tower",-42.8795,147.3375],["613","John Garrow Light",-42.9150,147.3666]];
-const TP_CUR=[["61","619","Risdon",-42.8236,147.3239],["127","603","Tasman Bridge North",-42.8660,147.3360],["128","604","Tasman Bridge South",-42.8715,147.3375]];
-const TP_TIDE={view:"38",eq:"617",name:"Hobart Mac 6 tide gauge",lat:-42.8805,lon:147.3355};
+const TP_WIND=[["612","Hobart Beacon (Newtown)",-42.8432,147.3312],["601","Tasman Bridge North",-42.8658,147.3457],["607","Tasman Bridge South",-42.8660,147.3475],
+               ["602","Hobart Port Tower",-42.8831,147.3398],["613","John Garrow Light",-42.9162,147.3682]]; // positions read from the TasPorts Hobart map page
+const TP_CUR=[["61","619","Risdon",-42.8349,147.3267],["127","603","Tasman Bridge North",-42.8629,147.3467],["128","604","Tasman Bridge South",-42.8673,147.3469]];
+const TP_TIDE={view:"38",eq:"617",name:"Hobart Mac 6 tide gauge",lat:-42.8775,lon:147.3428};
 const CUR_SCALE=18.67; // colours: 1.5 kn current = 28 kn wind on the ramp
 
 /* ---------- helpers ---------- */
@@ -109,11 +110,12 @@ let SC=1; // colour scale in force while drawing (wind 1, current CUR_SCALE)
 const arrowSvg=(kn,dir,size=40)=>{const has=dir!=null;
   return `<svg width="${size}" height="${size}" viewBox="0 0 40 40">${has?`<g transform="rotate(${(dir+180)%360} 20 20)"><path d="M20 3 L30 33 L20 26 L10 33 Z" fill="${colour(kn*SC)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`
    :`<circle cx="20" cy="20" r="9" fill="${colour(kn*SC)}" stroke="#111" stroke-width="1.6"/>`}</svg>`};
+const curArrow=(dir,size=40)=>`<svg width="${size}" height="${size}" viewBox="0 0 40 40">${dir==null?'<circle cx="20" cy="20" r="3" fill="#000"/>':`<g transform="rotate(${(dir+180)%360} 20 20)" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35 V5"/><path d="M14 12 L20 4 L26 12"/></g>`}</svg>`;
 const fmtKn=(kn,cur)=>cur?kn.toFixed(2):(kn%1?kn.toFixed(1):String(Math.round(kn)));
 function markerIcon(loc,stale){
   SC=loc.cur?CUR_SCALE:1;
   const lab=loc.cur?kn1(loc.kn):Math.round(loc.kn);
-  const h=`<div class="wm${stale?" stale":""}${loc.cur?" cur":""}" title="${loc.name}"><div class="k">${lab}</div>${arrowSvg(loc.kn,loc.dir,40)}</div>`;SC=1;
+  const h=`<div class="wm${stale?" stale":""}${loc.cur?" cur":""}" title="${loc.name}"><div class="k">${lab}</div>${loc.cur?curArrow(loc.dir,40):arrowSvg(loc.kn,loc.dir,40)}</div>`;SC=1;
   return L.divIcon({className:"",iconSize:[0,0],html:h})}
 const kn1=v=>v.toFixed(1);
 const ageMin=t=>t?(Date.now()-new Date(t).getTime())/60000:Infinity;
@@ -150,7 +152,7 @@ function chart(p,t0,t1,tickMs,tickFmt,cur){
   const dots=pts.length<=14?pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.6" fill="#1e6fe0"/>`).join(""):"";
   const n=Math.min(p.length,10),idx=[...new Set(Array.from({length:n},(_,i)=>Math.round(i*(p.length-1)/Math.max(n-1,1))))];
   const sc=cur?CUR_SCALE:1;
-  const da=idx.map(i=>{const x=p[i];if(x.dir==null)return"";return`<g transform="translate(${X(+x.t).toFixed(1)} 12) rotate(${(x.dir+180)%360}) scale(.5)"><path d="M0 -10 L7 10 L0 5 L-7 10Z" fill="${colour(x.kn*sc)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`}).join("");
+  const da=idx.map(i=>{const x=p[i];if(x.dir==null)return"";return cur?`<g transform="translate(${X(+x.t).toFixed(1)} 12) rotate(${(x.dir+180)%360})" fill="none" stroke="#000" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M0 8 V-8"/><path d="M-4 -4 L0 -9 L4 -4"/></g>`:`<g transform="translate(${X(+x.t).toFixed(1)} 12) rotate(${(x.dir+180)%360}) scale(.5)"><path d="M0 -10 L7 10 L0 5 L-7 10Z" fill="${colour(x.kn*sc)}" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></g>`}).join("");
   return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}${area}${cur?"":`<path d="${line(2)}" fill="none" stroke="#e0201b" stroke-width="1.3" stroke-dasharray="3 2"/>`}<path d="${line(1)}" fill="none" stroke="#1e6fe0" stroke-width="2"/>${dots}</svg>`
    +`<svg class="chart" viewBox="0 0 ${W} 24" style="margin-top:-2px">${da}</svg>`;
 }
@@ -179,7 +181,7 @@ function openSheet(loc){
   const day=s.filter(x=>+x.t>=now-H24), hr=(loc.series1?[...loc.series1].sort((a,b)=>a.t-b.t):s).filter(x=>+x.t>=now-H1-5*60e3&&+x.t<=now+60e3);
   SC=loc.cur?CUR_SCALE:1;
   const shownDir=loc.cur&&loc.dir!=null?(loc.dir+180)%360:loc.dir;
-  const cur=loc.kn!=null?`<div class="now">${arrowSvg(loc.kn,loc.dir,44)}<div><div class="big" style="color:#0b3b3c">${fmtKn(loc.kn,loc.cur)} kn</div><div class="txt">${loc.cur?"flowing towards":"from"} ${fmtDir(shownDir)}${loc.gust!=null?` · gust ${Math.round(loc.gust)} kn`:""}${loc.time?` · ${ago(loc.time)}`:""}</div></div></div>`:"";
+  const cur=loc.kn!=null?`<div class="now">${loc.cur?curArrow(loc.dir,44):arrowSvg(loc.kn,loc.dir,44)}<div><div class="big" style="color:#0b3b3c">${fmtKn(loc.kn,loc.cur)} kn</div><div class="txt">${loc.cur?"flowing towards":"from"} ${fmtDir(shownDir)}${loc.gust!=null?` · gust ${Math.round(loc.gust)} kn`:""}${loc.time?` · ${ago(loc.time)}`:""}</div></div></div>`:"";
   sheet.innerHTML=`<button class="x" aria-label="Close">✕</button><h3>${loc.name}</h3><div class="sub">${loc.kind}</div>${loc.html?loc.html:cur
    +section("Last 24 hours",day,now-H24,now,6*3600e3,d=>hhmm(d),loc.res24,loc.cur)
    +section("Last hour",hr,now-H1,now,15*60e3,d=>hhmm(d),loc.res1,loc.cur)}`
@@ -287,7 +289,7 @@ async function loadTPC(){
       const series=mk(all[i][0]),series1=mk(all[i][1]),l=series1[series1.length-1]||series[series.length-1];if(!l)return;n++;last=l.t;
       const lm=pick(all[i][1].length?all[i][1]:all[i][0],[e+".Speed1",e+".Direction1",e+".Speed2",e+".Direction2",e+".Speed3",e+".Direction3"]).pop();
       const bands=["0–4 m","4–8 m","8–12 m"].map((b,j)=>{const s=lm&&lm.v[j*2],d=lm&&lm.v[j*2+1];return `<tr><td>${b}</td><td><b>${s==null?"–":s.toFixed(2)+" kn"}</b></td><td>${d==null?"":"towards "+fmtDir(d)}</td></tr>`}).join("");
-      addLoc("tpc",{name:name+" current",lat:lat+(name==="Risdon"?0:-0.0006),lon:lon+(name==="Risdon"?0:0.0032),kn:l.kn,dir:l.dir,gust:null,time:l.t,series,series1,cur:true,kind:"Measured · TasPorts current meter (all depths)",
+      addLoc("tpc",{name:name+" current",lat,lon,kn:l.kn,dir:l.dir,gust:null,time:l.t,series,series1,cur:true,kind:"Measured · TasPorts current meter (all depths)",
         res24:"TasPorts 10-minute points.",res1:"TasPorts 1-minute points.",
         extra:`<h4 style="margin:0 0 4px">By depth (now)</h4><table style="font-size:13px;border-collapse:collapse"><tbody>${bands}</tbody></table><div style="margin-top:8px">${link("https://metocean.tasports.com.au/hobart-standby","TasPorts Hobart live page")}</div>`
         },ageMin(l.t)>STALE_TP);});
@@ -305,7 +307,7 @@ async function loadTide(){
     const html=`<div class="now"><div class="big" style="color:#116466">${l.m.toFixed(2)} m</div><div class="txt">${trend}${l.p!=null?` · predicted ${l.p.toFixed(2)} m`:""}${l.r!=null?` · residual ${l.r>=0?"+":""}${l.r.toFixed(2)} m`:""} · ${ago(l.t)}</div></div>`
       +`<div class="stats"><div><b>${mx.toFixed(2)} m</b><span>24 h high</span></div><div><b>${mn.toFixed(2)} m</b><span>24 h low</span></div><div><b>${(mx-mn).toFixed(2)} m</b><span>Range</span></div></div>`+tideChart(p)
       +`<p class="note">Residual = measured minus predicted (weather and pressure effects). Heights are relative to the port’s datum.</p>`;
-    L.marker([TP_TIDE.lat-0.0022,TP_TIDE.lon+0.0018],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="tide">${l.m.toFixed(2)} m<small>${trend}</small></div>`})})
+    L.marker([TP_TIDE.lat,TP_TIDE.lon],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="tide">${l.m.toFixed(2)} m<small>${trend}</small></div>`})})
       .on("click",ev=>{L.DomEvent.stopPropagation(ev);openSheet({name:TP_TIDE.name,kind:"Measured · TasPorts tide gauge",html,series:[],extra:link("https://metocean.tasports.com.au/hobart-standby","TasPorts Hobart live page")});lift([TP_TIDE.lat,TP_TIDE.lon])}).addTo(g);
     setInfo("tide",`Measured · ${l.m.toFixed(2)} m · ${ago(l.t)}`);return true;
   }catch(e){setInfo("tide","Not available right now ("+e.message+")");return false}
