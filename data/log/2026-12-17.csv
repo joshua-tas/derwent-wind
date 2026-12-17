@@ -1665,6 +1665,8 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T01:10:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,14,18,290
 2026-12-17T01:10:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,16,20,301
 2026-12-17T01:10:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,17,21,257
+2026-12-17T01:12:00Z,bom,94988,Dennes Point (Bruny Island),-43.0690,147.3500,20,31,270
+2026-12-17T01:15:00Z,bom,95988,Maria Island,-42.69,148.03,30,36,202.5
 2026-12-17T01:20:00Z,tpc,tpc603,Tasman Bridge North,-42.8629,147.3467,0.18,,110
 2026-12-17T01:20:00Z,tpc,tpc604,Tasman Bridge South,-42.8673,147.3469,0.26,,81
 2026-12-17T01:20:00Z,tpc,tpc619,Risdon,-42.8349,147.3267,0.41,,46
