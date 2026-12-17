@@ -15,10 +15,11 @@ On an iPhone: open the link in Safari → Share → **Add to Home Screen** for a
 | TasPorts wind – Hobart Beacon (Newtown), Tasman Bridge North and South, Port Tower, John Garrow Light | [TasPorts Hobart](https://metocean.tasports.com.au/hobart-standby) (REMS API) | live in the browser | ~1 min |
 | Currents – Risdon, Tasman Bridge North and South | TasPorts Hobart | live in the browser | ~1 min |
 | Tide gauge – Hobart Mac 6 | TasPorts Hobart | live in the browser | ~10 min |
+| Holfuy – Mary Ann Bay (station 617, THPA) | [Holfuy](https://holfuy.com/en/weather/617), data shared by the station owner (THPA) | fetched by the Action with a Holfuy API key kept as the `HOLFUY_KEY` repository secret; until the key is added it shows as a link-only spot | every ~5 min |
 | BOM stations (11: Hobart, Hobart Airport, Dennes Point, Grove, Kunanyi, Cape Bruny, Dunalley, Campania, Bushy Park, Dover, Maria Island) | [Bureau of Meteorology](https://www.bom.gov.au/tas/observations/tasall.shtml) | fetched by the Action | half-hourly |
-| Open-Meteo wind model grid (8 points) and 4 link-only sites (Windfinder, Seabreeze, WillyWeather, Holfuy Mary Ann Bay) | [Open-Meteo](https://open-meteo.com/) | live in the browser | hourly (model) |
+| Open-Meteo wind model grid (8 points) and 3 link-only sites (Windfinder, Seabreeze, WillyWeather) | [Open-Meteo](https://open-meteo.com/) | live in the browser | hourly (model) |
 
-Holfuy Mary Ann Bay (station 617, Sandford) is link-only: Holfuy only gives its data to approved users through a key, so the map shows a model estimate and links to the station page. Not included: the CSIRO Battery Point anemometer (its page stopped updating in 2020). TasPorts station positions were read from the TasPorts Hobart map page; BOM positions are approximate.
+Not included: the CSIRO Battery Point anemometer (its page stopped updating in 2020). TasPorts station positions were read from the TasPorts Hobart map page; BOM positions are approximate.
 
 Readings are the property of the organisations above; this project only displays them. Model layers are estimates, not measurements.
 
@@ -34,7 +35,7 @@ Every reading is stored in [`data/log/`](data/log/) as one CSV per local day (`Y
 
 `time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg`
 
-Direction is where the wind blows **from**, in degrees. Sources: `bom`, `tpw` (TasPorts wind), `tpc` (current, all depths; `kn` is the speed and `dir_deg` is the direction the water flows **towards**) with `tpc1`–`tpc3` for the 0–4 m, 4–8 m and 8–12 m bands, `tpt` (tide: the `kn` column holds the measured height in metres and `gust_kn` the predicted height), `openmeteo` (model). Rows are de-duplicated, so gaps fill in when a source catches up. The Layers panel on the site lists the days and links to each file.
+Direction is where the wind blows **from**, in degrees. Sources: `bom`, `tpw` (TasPorts wind), `tpc` (current, all depths; `kn` is the speed and `dir_deg` is the direction the water flows **towards**) with `tpc1`–`tpc3` for the 0–4 m, 4–8 m and 8–12 m bands, `tpt` (tide: the `kn` column holds the measured height in metres and `gust_kn` the predicted height), `holfuy` (Mary Ann Bay, when the key is set), `openmeteo` (model). Rows are de-duplicated, so gaps fill in when a source catches up. The Layers panel on the site lists the days and links to each file.
 
 ## Run locally
 

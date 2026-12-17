@@ -7,6 +7,7 @@
 #   tpc       TasPorts current, all depths (kn = speed, gust_kn empty, dir_deg = direction the water flows TOWARDS)
 #   tpc1-3    same for the 0-4 m / 4-8 m / 8-12 m depth bands
 #   tpt       TasPorts tide gauge (kn column = measured height in metres, gust_kn column = predicted height in metres)
+#   holfuy    Holfuy station 617 Mary Ann Bay (kn, gust, direction FROM), only when the HOLFUY_KEY secret is set
 #   openmeteo model wind, hourly
 # Rows are de-duplicated on (time_utc, source, id), so re-running is safe and gaps backfill automatically.
 # Also writes data/log/index.json (list of days) for the website.
@@ -21,6 +22,7 @@ TO_ROWS='.[] | select(.[0] != null and .[6] != null)
   | ((.[0]|fromdateiso8601|strflocaltime("%Y-%m-%d")) + "|" + (map(if . == null then "" else tostring end) | join(",")))'
 
 [ -s data/bom.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"bom",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/bom.json >> /tmp/rows.txt
+[ -s data/holfuy.json ] && jq -r '[.stations[] | . as $s | $s.h[] | [.[0],"holfuy",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/holfuy.json >> /tmp/rows.txt
 if [ -s data/tp.json ]; then
   jq -r '[.wind[] | . as $s | $s.h[] | [.[0],"tpw",$s.id,$s.name,$s.lat,$s.lon,.[1],.[2],.[3]]] | '"$TO_ROWS" data/tp.json >> /tmp/rows.txt
   jq -r '[.cur[] | . as $s | $s.h[] as $p | ([$p[0],"tpc",$s.id,$s.name,$s.lat,$s.lon,$p[1],null,$p[2]]),

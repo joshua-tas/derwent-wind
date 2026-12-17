@@ -93,6 +93,7 @@ const WEB_SITES=[ // sites with no data feed we can read: arrows are model estim
  ["Seabreeze – Derwent Park",-42.8328,147.2956,"https://www.seabreeze.com.au/weather/wind-forecast/derwent-park-tas-7009","Observation + forecast site"],
  ["WillyWeather – Hobart",-42.8826,147.3334,"https://www.willyweather.com.au/tas/hobart.html","Forecast site"],
  ["Holfuy – Mary Ann Bay (THPA)",-42.97635,147.39341,"https://holfuy.com/en/weather/617","Live station on Holfuy: open the page for the current reading"]];
+let HOLFUY_ON=false, HF=Promise.resolve();
 const STALE_MIN=75, STALE_TP=20;
 const REMS="https://metoceanapi.tasports.com.au/Rems"; // TasPorts REMS API: open CORS, ~1 min data
 const TP_WIND=[["612","Hobart Beacon (Newtown)",-42.8432,147.3312],["601","Tasman Bridge North",-42.8658,147.3457],["607","Tasman Bridge South",-42.8660,147.3475],
@@ -199,6 +200,7 @@ map.on("click",()=>{closeSheet();$("#panel").classList.remove("open")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 const layers={
  tpw:{label:"TasPorts wind (Hobart)",note:"Measured · live, ~1 min",group:L.layerGroup()},
+ holfuy:{label:"Holfuy – Mary Ann Bay (THPA)",note:"Measured · needs the station's Holfuy API key",group:L.layerGroup()},
  bom:{label:"BOM stations",note:"Measured · updated via GitHub Action",group:L.layerGroup()},
  tpc:{label:"Currents (TasPorts)",note:"Measured · live, 3 meters",group:L.layerGroup()},
  tide:{label:"Tide gauge (TasPorts)",note:"Measured · live",group:L.layerGroup()},
@@ -223,8 +225,9 @@ const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
 
 /* ---------- Open-Meteo: model grid + site estimates (live, CORS ok) ---------- */
 async function loadOM(){
+  await HF;
   const pts=[...OM_GRID.map(p=>({k:"om",name:p[0],lat:p[1],lon:p[2]})),
-             ...WEB_SITES.map(p=>({k:"web",name:p[0],lat:p[1],lon:p[2],url:p[3],desc:p[4]}))];
+             ...WEB_SITES.filter(p=>!(HOLFUY_ON&&p[3].includes("holfuy.com"))).map(p=>({k:"web",name:p[0],lat:p[1],lon:p[2],url:p[3],desc:p[4]}))];
   try{
     const u="https://api.open-meteo.com/v1/forecast?latitude="+pts.map(p=>p.lat).join(",")+"&longitude="+pts.map(p=>p.lon).join(",")
      +"&current=wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m"
@@ -240,8 +243,24 @@ async function loadOM(){
         res24:"Model data, hourly averages.",res1:"Model data, interpolated between hourly values.",
         extra:p.url?`${link(p.url,"Open "+p.name.split(" – ")[0])}<div class="note" style="margin-top:6px">This site has no data feed we can read, so the arrow is the model value for its position.</div>`:""};
       addLoc(p.k,loc);});
-    setInfo("om",`Modelled · ${OM_GRID.length} points · ${ago(t)}`);setInfo("web",`${WEB_SITES.length} spots · model estimate + site link`);return true;
+    setInfo("om",`Modelled · ${OM_GRID.length} points · ${ago(t)}`);setInfo("web",`${pts.filter(p=>p.k==="web").length} spots · model estimate + site link`);return true;
   }catch(e){setInfo("om","Failed to load ("+e.message+")");setInfo("web","Failed to load");return false}
+}
+
+/* ---------- Holfuy station via data/holfuy.json (written by the Action when the HOLFUY_KEY secret exists) ---------- */
+async function loadHolfuy(){
+  const g=layers.holfuy.group;
+  try{
+    const r=await fetch("data/holfuy.json?"+Date.now());if(!r.ok)throw new Error(r.status);const d=await r.json();
+    g.clearLayers();let n=0;
+    for(const s of d.stations){if(s.kn==null)continue;n++;const stale=ageMin(s.time)>STALE_MIN;
+      const series=(s.h||[]).map(a=>({t:new Date(a[0]),kn:a[1],gust:a[2],dir:a[3]})).filter(x=>x.kn!=null);
+      addLoc("holfuy",{name:s.name,lat:s.lat,lon:s.lon,kn:s.kn,dir:s.dir,gust:s.gust,time:s.time,series,kind:"Holfuy station 617 · data shared by THPA",
+        res24:"Readings every ~5 min (when the Action runs).",res1:"Readings every ~5 min.",
+        extra:link("https://holfuy.com/en/weather/617","Holfuy station page")+(stale?'<div class="note"><b>⚠ data is old</b></div>':"")},stale);}
+    HOLFUY_ON=n>0;
+    setInfo("holfuy",n?`Measured · ${ago(d.updated)}`:"No reading yet");return n>0;
+  }catch(e){HOLFUY_ON=false;setInfo("holfuy","Not active yet – shown as a link-only spot");return false}
 }
 
 /* ---------- BOM via data/bom.json (history included) ---------- */
@@ -322,7 +341,8 @@ async function loadLogs(){
 /* ---------- orchestration ---------- */
 async function loadAll(){
   $("#status").textContent="Updating…";
-  await Promise.all([loadOM(),loadBOM(),loadTPW(),loadTPC(),loadTide(),loadLogs()]);
+  HF=loadHolfuy();
+  await Promise.all([loadOM(),loadBOM(),HF,loadTPW(),loadTPC(),loadTide(),loadLogs()]);
   $("#status").textContent="Updated "+new Date().toLocaleTimeString("en-AU",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false});
 }
 loadAll();setInterval(loadAll,5*60*1000);
