@@ -47,3 +47,4 @@ bash scripts/fetch-bom.sh && bash scripts/fetch-tp.sh && bash scripts/log-data.s
 
 - [Corio Bay wind](https://joshua-tas.github.io/corio-bay-wind/) – Geelong, Victoria
 - [Port Dalrymple wind](https://joshua-tas.github.io/port-dalrymple-wind/) – Tamar River, Tasmania
+- [Port Phillip wind](https://joshua-tas.github.io/port-phillip-wind/) – Port Phillip Bay, Victoria
