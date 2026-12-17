@@ -520,3 +520,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T16:40:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,9,9,322
 2026-12-17T16:40:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,11,12,320
 2026-12-17T16:40:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,7,9,289
+2026-12-17T16:50:00Z,tpc,tpc603,Tasman Bridge North,-42.8629,147.3467,0.23,,106
+2026-12-17T16:50:00Z,tpc,tpc619,Risdon,-42.8349,147.3267,0.57,,329
+2026-12-17T16:50:00Z,tpc1,tpc603,Tasman Bridge North,-42.8629,147.3467,0.52,,116
+2026-12-17T16:50:00Z,tpc1,tpc619,Risdon,-42.8349,147.3267,0.60,,336
+2026-12-17T16:50:00Z,tpc2,tpc603,Tasman Bridge North,-42.8629,147.3467,0.27,,359
+2026-12-17T16:50:00Z,tpc2,tpc619,Risdon,-42.8349,147.3267,0.60,,328
+2026-12-17T16:50:00Z,tpc3,tpc603,Tasman Bridge North,-42.8629,147.3467,0.09,,16
+2026-12-17T16:50:00Z,tpt,tpt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.28,1.27,
+2026-12-17T16:50:00Z,tpw,tpw601,Tasman Bridge North,-42.8658,147.3457,14,14,322
+2026-12-17T16:50:00Z,tpw,tpw602,Hobart Port Tower,-42.8831,147.3398,7,10,5
+2026-12-17T16:50:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,12,13,317
+2026-12-17T16:50:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,10,11,347
+2026-12-17T16:50:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,4,5,355
