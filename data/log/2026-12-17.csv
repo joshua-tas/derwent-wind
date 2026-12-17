@@ -1881,6 +1881,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T02:40:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,14,18,203
 2026-12-17T02:40:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,15,18,253
 2026-12-17T02:40:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,12,16,256
+2026-12-17T02:48:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.8956,147.2358,24,32,247.5
 2026-12-17T02:50:00Z,tpc,tpc603,Tasman Bridge North,-42.8629,147.3467,0.16,,31
 2026-12-17T02:50:00Z,tpc,tpc604,Tasman Bridge South,-42.8673,147.3469,0.20,,46
 2026-12-17T02:50:00Z,tpc,tpc619,Risdon,-42.8349,147.3267,0.42,,325
