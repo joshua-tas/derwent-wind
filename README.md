@@ -16,9 +16,9 @@ On an iPhone: open the link in Safari → Share → **Add to Home Screen** for a
 | Currents – Risdon, Tasman Bridge North and South | TasPorts Hobart | live in the browser | ~1 min |
 | Tide gauge – Hobart Mac 6 | TasPorts Hobart | live in the browser | ~10 min |
 | BOM stations (11: Hobart, Hobart Airport, Dennes Point, Grove, Kunanyi, Cape Bruny, Dunalley, Campania, Bushy Park, Dover, Maria Island) | [Bureau of Meteorology](https://www.bom.gov.au/tas/observations/tasall.shtml) | fetched by the Action | half-hourly |
-| Open-Meteo wind model grid (8 points) and 3 link-only sites (Windfinder, Seabreeze, WillyWeather) | [Open-Meteo](https://open-meteo.com/) | live in the browser | hourly (model) |
+| Open-Meteo wind model grid (8 points) and 4 link-only sites (Windfinder, Seabreeze, WillyWeather, Holfuy Mary Ann Bay) | [Open-Meteo](https://open-meteo.com/) | live in the browser | hourly (model) |
 
-Not included: the CSIRO Battery Point anemometer (its page stopped updating in 2020). TasPorts station positions were read from the TasPorts Hobart map page; BOM positions are approximate.
+Holfuy Mary Ann Bay (station 617, Sandford) is link-only: Holfuy only gives its data to approved users through a key, so the map shows a model estimate and links to the station page. Not included: the CSIRO Battery Point anemometer (its page stopped updating in 2020). TasPorts station positions were read from the TasPorts Hobart map page; BOM positions are approximate.
 
 Readings are the property of the organisations above; this project only displays them. Model layers are estimates, not measurements.
 
