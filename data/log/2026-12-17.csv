@@ -2054,3 +2054,31 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-17T03:50:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,6,9,258
 2026-12-17T03:50:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,14,18,258
 2026-12-17T03:50:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,13,19,261
+2026-12-17T04:00:00Z,openmeteo,om0,Derwent entrance (model),-42.987698,147.23625,13.0,32.1,250
+2026-12-17T04:00:00Z,openmeteo,om1,Storm Bay (model),-43.057995,147.7232,12.6,30.1,235
+2026-12-17T04:00:00Z,openmeteo,om10,WillyWeather - Hobart,-42.8471,147.33334,9.2,23.7,248
+2026-12-17T04:00:00Z,openmeteo,om2,Mid Derwent (model),-42.9174,147.28487,10.7,34.8,249
+2026-12-17T04:00:00Z,openmeteo,om3,Hobart (model),-42.8471,147.33334,9.2,23.7,248
+2026-12-17T04:00:00Z,openmeteo,om4,Upper Derwent (model),-42.8471,147.20001,10.3,29.7,252
+2026-12-17T04:00:00Z,openmeteo,om5,Frederick Henry Bay (model),-42.8471,147.73334,15.3,34.0,224
+2026-12-17T04:00:00Z,openmeteo,om6,D'Entrecasteaux Channel (model),-43.198593,147.22389,15.0,37.3,248
+2026-12-17T04:00:00Z,openmeteo,om7,Bruny Island north (model),-43.198593,147.22389,15.0,37.3,248
+2026-12-17T04:00:00Z,openmeteo,om8,Windfinder - Hobart,-42.8471,147.46667,10.4,24.7,226
+2026-12-17T04:00:00Z,openmeteo,om9,Seabreeze - Derwent Park,-42.8471,147.33334,9.2,23.7,248
+2026-12-17T04:00:00Z,tpc,tpc603,Tasman Bridge North,-42.8629,147.3467,0.16,,94
+2026-12-17T04:00:00Z,tpc,tpc604,Tasman Bridge South,-42.8673,147.3469,0.19,,108
+2026-12-17T04:00:00Z,tpc,tpc619,Risdon,-42.8349,147.3267,0.27,,60
+2026-12-17T04:00:00Z,tpc1,tpc603,Tasman Bridge North,-42.8629,147.3467,0.39,,119
+2026-12-17T04:00:00Z,tpc1,tpc604,Tasman Bridge South,-42.8673,147.3469,0.34,,101
+2026-12-17T04:00:00Z,tpc1,tpc619,Risdon,-42.8349,147.3267,0.39,,105
+2026-12-17T04:00:00Z,tpc2,tpc603,Tasman Bridge North,-42.8629,147.3467,0.09,,355
+2026-12-17T04:00:00Z,tpc2,tpc604,Tasman Bridge South,-42.8673,147.3469,0.14,,328
+2026-12-17T04:00:00Z,tpc2,tpc619,Risdon,-42.8349,147.3267,0.11,,5
+2026-12-17T04:00:00Z,tpc3,tpc603,Tasman Bridge North,-42.8629,147.3467,0.09,,305
+2026-12-17T04:00:00Z,tpc3,tpc604,Tasman Bridge South,-42.8673,147.3469,0.19,,33
+2026-12-17T04:00:00Z,tpt,tpt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.19,1.08,
+2026-12-17T04:00:00Z,tpw,tpw601,Tasman Bridge North,-42.8658,147.3457,11,15,270
+2026-12-17T04:00:00Z,tpw,tpw602,Hobart Port Tower,-42.8831,147.3398,15,21,250
+2026-12-17T04:00:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,13,14,262
+2026-12-17T04:00:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,16,20,234
+2026-12-17T04:00:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,17,24,283
