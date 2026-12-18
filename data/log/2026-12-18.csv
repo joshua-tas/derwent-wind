@@ -1945,5 +1945,6 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T03:10:00Z,tpt,tpt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.00,0.99,
 2026-12-18T03:10:00Z,tpw,tpw601,Tasman Bridge North,-42.8658,147.3457,13,14,220
 2026-12-18T03:10:00Z,tpw,tpw602,Hobart Port Tower,-42.8831,147.3398,16,17,240
+2026-12-18T03:10:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,13,13,219
 2026-12-18T03:10:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,7,9,159
 2026-12-18T03:10:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,14,19,263
