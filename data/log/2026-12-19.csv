@@ -402,6 +402,7 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T16:00:00Z,bom,94951,Dunalley,-42.89,147.81,10,13,270
 2026-12-18T16:00:00Z,bom,94964,Bushy Park,-42.7,146.9,3,5,292.5
 2026-12-18T16:00:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,5,6,247.5
+2026-12-18T16:00:00Z,bom,94988,Dennes Point (Bruny Island),-43.0690,147.3500,11,14,270
 2026-12-18T16:00:00Z,bom,95967,Cape Bruny,-43.4933,147.1472,20,25,247.5
 2026-12-18T16:00:00Z,bom,95972,Campania,-42.7,147.4,7,8,22.5
 2026-12-18T16:00:00Z,bom,95977,Grove,-43.0,147.07,2,4,22.5
@@ -435,3 +436,20 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T16:00:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,8,8,316
 2026-12-18T16:00:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,11,12,305
 2026-12-18T16:00:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,2,3,45
+2026-12-18T16:10:00Z,tpc,tpc603,Tasman Bridge North,-42.8629,147.3467,0.18,,15
+2026-12-18T16:10:00Z,tpc,tpc604,Tasman Bridge South,-42.8673,147.3469,0.23,,348
+2026-12-18T16:10:00Z,tpc,tpc619,Risdon,-42.8349,147.3267,0.36,,343
+2026-12-18T16:10:00Z,tpc1,tpc603,Tasman Bridge North,-42.8629,147.3467,0.23,,164
+2026-12-18T16:10:00Z,tpc1,tpc604,Tasman Bridge South,-42.8673,147.3469,0.22,,153
+2026-12-18T16:10:00Z,tpc1,tpc619,Risdon,-42.8349,147.3267,0.33,,355
+2026-12-18T16:10:00Z,tpc2,tpc603,Tasman Bridge North,-42.8629,147.3467,0.14,,51
+2026-12-18T16:10:00Z,tpc2,tpc604,Tasman Bridge South,-42.8673,147.3469,0.17,,49
+2026-12-18T16:10:00Z,tpc2,tpc619,Risdon,-42.8349,147.3267,0.41,,335
+2026-12-18T16:10:00Z,tpc3,tpc603,Tasman Bridge North,-42.8629,147.3467,0.22,,357
+2026-12-18T16:10:00Z,tpc3,tpc604,Tasman Bridge South,-42.8673,147.3469,0.28,,352
+2026-12-18T16:10:00Z,tpt,tpt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.19,1.28,
+2026-12-18T16:10:00Z,tpw,tpw601,Tasman Bridge North,-42.8658,147.3457,7,8,315
+2026-12-18T16:10:00Z,tpw,tpw602,Hobart Port Tower,-42.8831,147.3398,3,3,250
+2026-12-18T16:10:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,8,8,326
+2026-12-18T16:10:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,5,6,306
+2026-12-18T16:10:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,5,6,39
