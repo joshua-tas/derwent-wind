@@ -2074,3 +2074,5 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-18T04:10:00Z,tpc2,tpc603,Tasman Bridge North,-42.8629,147.3467,0.18,,69
 2026-12-18T04:10:00Z,tpc3,tpc603,Tasman Bridge North,-42.8629,147.3467,0.09,,125
 2026-12-18T04:10:00Z,tpt,tpt617,Hobart Mac 6 tide gauge,-42.8775,147.3428,1.02,1.03,
+2026-12-18T04:10:00Z,tpw,tpw601,Tasman Bridge North,-42.8658,147.3457,13,15,167
+2026-12-18T04:10:00Z,tpw,tpw607,Tasman Bridge South,-42.8660,147.3475,12,12,181
