@@ -2802,6 +2802,16 @@ time_utc,source,id,name,lat,lon,kn,gust_kn,dir_deg
 2026-12-19T09:50:00Z,tpw,tpw602,Hobart Port Tower,-42.8831,147.3398,9,9,140
 2026-12-19T09:50:00Z,tpw,tpw612,Hobart Beacon (Newtown),-42.8432,147.3312,9,10,128
 2026-12-19T09:50:00Z,tpw,tpw613,John Garrow Light,-42.9162,147.3682,10,10,159
+2026-12-19T10:00:00Z,bom,94619,Hobart Airport,-42.8339,147.5033,8,13,135
+2026-12-19T10:00:00Z,bom,94951,Dunalley,-42.89,147.81,11,15,180
+2026-12-19T10:00:00Z,bom,94964,Bushy Park,-42.7,146.9,6,9,157.5
+2026-12-19T10:00:00Z,bom,94970,Hobart (Ellerslie Road),-42.8897,147.3278,7,9,112.5
+2026-12-19T10:00:00Z,bom,94988,Dennes Point (Bruny Island),-43.0690,147.3500,9,13,180
+2026-12-19T10:00:00Z,bom,95967,Cape Bruny,-43.4933,147.1472,15,23,247.5
+2026-12-19T10:00:00Z,bom,95972,Campania,-42.7,147.4,7,9,180
+2026-12-19T10:00:00Z,bom,95977,Grove,-43.0,147.07,0,0,
+2026-12-19T10:00:00Z,bom,95979,Kunanyi / Mount Wellington (1270 m),-42.8956,147.2358,10,12,270
+2026-12-19T10:00:00Z,bom,95988,Maria Island,-42.69,148.03,5,6,90
 2026-12-19T10:00:00Z,openmeteo,om0,Derwent entrance (model),-42.987698,147.23625,2.3,8.7,270
 2026-12-19T10:00:00Z,openmeteo,om1,Storm Bay (model),-43.057995,147.7232,9.2,20.6,184
 2026-12-19T10:00:00Z,openmeteo,om10,WillyWeather - Hobart,-42.8471,147.33334,1.8,7.8,25
